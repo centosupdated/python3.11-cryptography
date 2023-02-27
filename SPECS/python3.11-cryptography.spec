@@ -8,7 +8,7 @@
 
 Name:           python%{python3_pkgversion}-%{srcname}
 Version:        37.0.2
-Release:        3%{?dist}
+Release:        5%{?dist}
 Summary:        PyCA's cryptography library
 
 # We bundle various crates with cryptography which is dual licensed
@@ -62,6 +62,11 @@ Source0:        https://github.com/pyca/cryptography/archive/%{version}/%{srcnam
                 # created by ./vendor_rust.py helper script
 Source1:        cryptography-%{version}-vendor.tar.bz2
 Source2:        conftest-skipper.py
+
+# Security fix for CVE-2023-23931: memory corruption via immutable objects
+# Bugzilla tracker: https://bugzilla.redhat.com/show_bug.cgi?id=2171817
+# Resolved upstream: https://github.com/pyca/cryptography/commit/94a50a9731f35405f0357fa5f3b177d46a726ab3
+Patch0:         CVE-2023-23931.patch
 
 ExclusiveArch:  %{rust_arches}
 
@@ -205,6 +210,12 @@ PYTHONPATH=${PWD}/vectors:%{buildroot}%{python3_sitearch} \
 %{python3_sitearch}/%{srcname}-%{version}-py*.egg-info
 
 %changelog
+* Thu Feb 23 2023 Charalampos Stratakis <cstratak@redhat.com> - 37.0.2-5
+- Bump release for rebuild
+
+* Mon Feb 20 2023 Charalampos Stratakis <cstratak@redhat.com> - 37.0.2-4
+- Security fix for CVE-2023-23931
+
 * Tue Feb 14 2023 Charalampos Stratakis <cstratak@redhat.com> - 37.0.2-3
 - Rebuild for gating
 
